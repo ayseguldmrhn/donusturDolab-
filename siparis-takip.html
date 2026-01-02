@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sipariş Takip | Dönüştür Dolabı</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .takip-container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .takip-input {
+      width: 70%;
+      padding: 12px;
+      border: 2px solid #b5d3c3;
+      border-radius: 25px;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+    }
+    .takip-btn {
+      padding: 12px 25px;
+      background: #2a7f62;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    .sonuc-kutusu {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #f8f9fa;
+      display: none;
+      text-align: left;
+    }
+    .durum-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 15px;
+      color: white;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+    .durum-hazirlaniyor { background: #f39c12; }
+    .durum-kargo { background: #3498db; }
+    .durum-dagitim { background: #9b59b6; }
+    .durum-teslim { background: #2ecc71; }
+  </style>
+</head>
+<body>
+
+<header class="ust-menu">
+  <div class="logo">Dönüştür Dolabı</div>
+  <nav>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="urunler.html">Ürünler</a>
+    <a href="siparis-takip.html" class="aktif">Sipariş Takip</a>
+  </nav>
+</header>
+
+<div class="takip-container">
+  <h2>Siparişini Sorgula 📦</h2>
+  <p>Sipariş numaranı girerek durumunu öğrenebilirsin.</p>
+  
+  <div style="margin-top: 20px;">
+    <input type="text" id="siparisNo" class="takip-input" placeholder="Örn: 171543...">
+    <button onclick="sorgula()" class="takip-btn">Sorgula</button>
+  </div>
+
+  <div id="sonuc" class="sonuc-kutusu">
+    <!-- Sonuçlar buraya gelecek -->
+  </div>
+</div>
+
+<script>
+  function sorgula() {
+    const no = document.getElementById("siparisNo").value.trim();
+    const siparisler = JSON.parse(localStorage.getItem("siparisler")) || [];
+    const siparis = siparisler.find(s => s.id == no);
+    const sonucDiv = document.getElementById("sonuc");
+
+    if (siparis) {
+      let renkSinifi = "durum-hazirlaniyor";
+      if(siparis.durum === "Kargoya Verildi") renkSinifi = "durum-kargo";
+      if(siparis.durum === "Dağıtımda") renkSinifi = "durum-dagitim";
+      if(siparis.durum === "Teslim Edildi") renkSinifi = "durum-teslim";
+
+      const urunlerHtml = siparis.urunler.map(u => `
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+            <img src="${u.resim}" alt="${u.isim}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" onerror="this.src='https://via.placeholder.com/50'">
+            <span>${u.isim}</span>
+        </div>
+      `).join('');
+
+      sonucDiv.style.display = "block";
+      sonucDiv.innerHTML = `
+        <h3>Sipariş Bulundu!</h3>
+        <p><strong>Tarih:</strong> ${siparis.tarih}</p>
+        <p><strong>Alıcı:</strong> ${siparis.musteri.ad}</p>
+        <p><strong>Durum:</strong> <span class="durum-badge ${renkSinifi}">${siparis.durum}</span></p>
+        <div style="margin-top: 15px;"><strong>Ürünler:</strong>${urunlerHtml}</div>
+      `;
+    } else {
+      sonucDiv.style.display = "block";
+      sonucDiv.innerHTML = `<p style="color:red; text-align:center;">Sipariş bulunamadı. Lütfen numarayı kontrol et.</p>`;
+    }
+  }
+</script>
+
+</body>
+</html>

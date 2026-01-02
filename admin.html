@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Paneli | Dönüştür Dolabı</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .admin-container { max-width: 1200px; margin: 40px auto; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background-color: #333; color: white; }
+    tr:hover { background-color: #f5f5f5; }
+    .urun-listesi { font-size: 0.9rem; color: #555; }
+    .btn-sil { background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+    .bos-mesaj { text-align: center; padding: 40px; font-size: 1.2rem; color: #777; }
+  </style>
+</head>
+<body>
+
+<header class="ust-menu">
+  <div class="logo">Admin Paneli 🔒</div>
+  <nav>
+    <a href="index.html">Siteye Dön</a>
+  </nav>
+</header>
+
+<div class="admin-container">
+  <h1>Gelen Siparişler</h1>
+  <p>Burada müşterilerin verdiği siparişleri görebilirsin.</p>
+  
+  <div style="text-align: right; margin-bottom: 10px;">
+    <button onclick="tumunuSil()" style="background: #333; color: white; padding: 8px 15px; border: none; cursor: pointer;">Tüm Kayıtları Temizle</button>
+  </div>
+
+  <table id="siparisTablosu">
+    <thead>
+      <tr>
+        <th>Sipariş No</th>
+        <th>Tarih</th>
+        <th>Müşteri</th>
+        <th>Adres</th>
+        <th>Satın Alınan Ürünler</th>
+        <th>Toplam</th>
+        <th>Durum</th>
+        <th>İşlem</th>
+      </tr>
+    </thead>
+    <tbody id="tabloGovdesi">
+      <!-- JS ile doldurulacak -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function tablopGuncelle() {
+    const siparisler = JSON.parse(localStorage.getItem("siparisler")) || [];
+    const tbody = document.getElementById("tabloGovdesi");
+    tbody.innerHTML = "";
+
+    if (siparisler.length === 0) {
+      tbody.innerHTML = "<tr><td colspan='6' class='bos-mesaj'>Henüz hiç sipariş yok.</td></tr>";
+      return;
+    }
+
+    // Siparişleri sondan başa (en yeni en üstte) sırala
+    siparisler.reverse().forEach((siparis, index) => {
+      // Ürünleri grupla, adetleri hesapla ve görselleri hazırla
+      const urunGruplari = {};
+      siparis.urunler.forEach(u => {
+        const adet = u.adet || 1;
+        if (urunGruplari[u.isim]) {
+          urunGruplari[u.isim].adet += adet;
+        } else {
+          urunGruplari[u.isim] = { ...u, adet: adet };
+        }
+      });
+
+      const urunListesiHTML = Object.values(urunGruplari).map(u => `
+        <div style="display: flex; align-items: center; margin-bottom: 6px; border-bottom: 1px solid #f0f0f0; padding-bottom: 4px;">
+          <img src="${u.resim}" style="width: 40px; height: 50px; object-fit: cover; border-radius: 4px; margin-right: 8px;">
+          <div>
+            <div style="font-weight: 500; font-size: 0.9em;">${u.isim}</div>
+            <div style="font-size: 0.8em; color: #666;">${u.adet} Adet</div>
+          </div>
+        </div>
+      `).join("");
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong style="color: #2a7f62;">#${siparis.id}</strong></td>
+        <td>${siparis.tarih}</td>
+        <td><strong>${siparis.musteri.ad}</strong><br><small>${siparis.musteri.email}</small></td>
+        <td>${siparis.musteri.sehir}<br><small>${siparis.musteri.adres}</small></td>
+        <td class="urun-listesi">${urunListesiHTML}</td>
+        <td><strong>${siparis.toplamTutar}</strong></td>
+        <td>
+            <select onchange="durumGuncelle(${siparis.id}, this.value)" style="padding: 5px; border-radius: 5px; border: 1px solid #ddd;">
+                <option value="Hazırlanıyor" ${siparis.durum === 'Hazırlanıyor' ? 'selected' : ''}>Hazırlanıyor</option>
+                <option value="Kargoya Verildi" ${siparis.durum === 'Kargoya Verildi' ? 'selected' : ''}>Kargoya Verildi</option>
+                <option value="Dağıtımda" ${siparis.durum === 'Dağıtımda' ? 'selected' : ''}>Dağıtımda</option>
+                <option value="Teslim Edildi" ${siparis.durum === 'Teslim Edildi' ? 'selected' : ''}>Teslim Edildi</option>
+            </select>
+        </td>
+        <td><button class="btn-sil" onclick="siparisiSil(${siparis.id})">Sil</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Sipariş Durumunu Güncelleme
+  function durumGuncelle(id, yeniDurum) {
+      let siparisler = JSON.parse(localStorage.getItem("siparisler")) || [];
+      const siparis = siparisler.find(s => s.id === id);
+      if (siparis) {
+          siparis.durum = yeniDurum;
+          localStorage.setItem("siparisler", JSON.stringify(siparisler));
+      }
+  }
+
+  function siparisiSil(id) {
+    if(confirm("Bu siparişi silmek istediğine emin misin?")) {
+      let siparisler = JSON.parse(localStorage.getItem("siparisler")) || [];
+      siparisler = siparisler.filter(s => s.id !== id);
+      localStorage.setItem("siparisler", JSON.stringify(siparisler));
+      tablopGuncelle();
+    }
+  }
+
+  function tumunuSil() {
+    if(confirm("Tüm sipariş kayıtları silinecek! Emin misin?")) {
+      localStorage.removeItem("siparisler");
+      tablopGuncelle();
+    }
+  }
+
+  // Sayfa açılınca tabloyu doldur
+  tablopGuncelle();
+</script>
+
+</body>
+</html>

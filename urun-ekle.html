@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürün Ekle | Dönüştür Dolabı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust-menu">
+    <div class="logo">Dönüştür Dolabı</div>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="kayit.html">Kayıt Ol</a>
+      <a href="giris.html">Giriş Yap</a>
+      <a href="urun-ekle.html" class="aktif">Ürün Ekle</a>
+    </nav>
+    <div class="header-icons">
+      <a href="sepet.html">🛒</a>
+    </div>
+  </header>
+
+  <main class="featured">
+    <h2>Yeni Ürün Ekle</h2>
+    
+    <!-- 🔐 GİRİŞ KONTROLÜ -->
+    <div id="girisUyari" style="background: #fff3cd; padding: 20px; border-radius: 10px; margin-bottom: 20px; display: none;">
+      <p>Ürün eklemek için giriş yapmalısınız.</p>
+      <a href="giris.html" style="color: #2a7f62; font-weight: 600;">Giriş Yap</a>
+    </div>
+
+    <!-- 📝 ÜRÜN EKLEME FORMU -->
+    <div id="urunFormu" style="display: none;">
+      <form id="urunEkleForm" style="max-width: 500px; margin: 0 auto;">
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600;">Ürün Adı</label>
+          <input type="text" id="urunIsim" required 
+                 style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600;">Açıklama</label>
+          <textarea id="urunAciklama" required 
+                    style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px; height: 80px;"></textarea>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600;">Fiyat</label>
+          <input type="text" id="urunFiyat" placeholder="Örnek: 150" required 
+                 style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+        </div>
+
+       <!-- CİNSİYET SEÇİMİ EKLENİYOR -->
+<div style="margin-bottom: 20px;">
+  <label style="display: block; margin-bottom: 8px; font-weight: 600;">Cinsiyet*</label>
+  <select id="urunCinsiyet" required 
+          style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+    <option value="">Cinsiyet Seçin</option>
+    <option value="kadin">Kadın</option>
+    <option value="erkek">Erkek</option>
+    <option value="unisex">Unisex</option>
+  </select>
+</div>
+
+<div style="margin-bottom: 20px;">
+  <label style="display: block; margin-bottom: 8px; font-weight: 600;">Ana Kategori*</label>
+  <select id="urunKategori" required 
+          style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+    <option value="">Kategori Seçin</option>
+    <option value="Giyim">Giyim</option>
+    <option value="Ayakkabı">Ayakkabı</option>
+    <option value="Çanta">Çanta & Aksesuar</option>
+  </select>
+</div>
+
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600;">Ürün Tipi</label>
+          <select id="urunAltKategori" required 
+                  style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+            <option value="">Önce kategori seçin</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600;">Resim URL</label>
+          <input type="text" id="urunResim" placeholder="Örnek: images/urun.jpg" required 
+                 style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+          <small style="color: #666;">Geçici resim için: https://via.placeholder.com/300x300/2a7f62/ffffff?text=Ürün</small>
+        </div>
+
+        <button type="submit" 
+                style="width: 100%; padding: 15px; background: #2a7f62; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;">
+          Ürünü Yayınla
+        </button>
+      </form>
+    </div>
+
+    <!-- 👤 KULLANICI ÜRÜNLERİ -->
+    <div id="kullaniciUrunleri" style="margin-top: 50px; display: none;">
+      <h3>Sizin Ürünleriniz</h3>
+      <div id="urunListesi" class="urunler-container"></div>
+    </div>
+  </main>
+
+  <script>
+    // 🔐 GİRİŞ KONTROLÜ
+    const girisYapanKullanici = JSON.parse(localStorage.getItem('girisYapanKullanici'));
+    const girisUyari = document.getElementById('girisUyari');
+    const urunFormu = document.getElementById('urunFormu');
+    const kullaniciUrunleri = document.getElementById('kullaniciUrunleri');
+
+    if (girisYapanKullanici) {
+      urunFormu.style.display = 'block';
+      kullaniciUrunleri.style.display = 'block';
+      kullaniciUrunleriniGoster();
+    } else {
+      girisUyari.style.display = 'block';
+    }
+
+// 📋 ALT KATEGORİLER - YENİ HALİ
+const altKategoriSecenekleri = {
+  "Giyim": ["Elbise", "Tişört", "Gömlek", "Kot Pantolon", "Kot Ceket", "Pantolon", 
+           "Mont", "Bluz", "Ceket", "Etek", "Kazak", "Tesettür", "Büyük Beden", 
+           "Trençkot", "Yağmurluk", "Sweatshirt", "Kaban", "Hırka", "Şort", "Eşofman"],
+  "Ayakkabı": ["Topuklu Ayakkabı", "Sneaker", "Günlük Ayakkabı", "Babet", 
+              "Sandalet", "Bot", "Çizme", "Loafer", "Klasik Ayakkabı", "Spor Ayakkabı"],
+  "Çanta": ["Çanta", "Saat", "Takı", "Cüzdan", "Atkı", "Bere", "Eldiven",
+           "Sırt Çantası", "Bel Çantası", "Evrak Çantası", "Laptop Çantası", "El Çantası"]
+};
+
+// Kategori değiştiğinde alt kategorileri güncelle (Bu kodu güncelleyin)
+document.getElementById('urunKategori').addEventListener('change', function() {
+  const kategori = this.value;
+  const altKategoriSelect = document.getElementById('urunAltKategori');
+  
+  altKategoriSelect.innerHTML = '<option value="">Ürün tipini seçin</option>';
+  
+  if (kategori && altKategoriSecenekleri[kategori]) {
+    altKategoriSecenekleri[kategori].forEach(altKat => {
+      const option = document.createElement('option');
+      option.value = altKat;
+      option.textContent = altKat;
+      altKategoriSelect.appendChild(option);
+    });
+  }
+});
+    // 📝 ÜRÜN EKLEME - CİNSİYET EKLENİYOR
+document.getElementById('urunEkleForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const cinsiyet = document.getElementById('urunCinsiyet').value;
+  const kategori = document.getElementById('urunKategori').value;
+  
+  const yeniUrun = {
+    isim: document.getElementById('urunIsim').value,
+    aciklama: document.getElementById('urunAciklama').value,
+    fiyat: document.getElementById('urunFiyat').value + ' TL',
+    cinsiyet: cinsiyet,  // ✅ Cinsiyet eklendi
+    kategori: kategori,   // ✅ Ana kategori (Giyim, Ayakkabı, Çanta)
+    altKategori: document.getElementById('urunAltKategori').value,
+    resim: document.getElementById('urunResim').value,
+    ekleyen: girisYapanKullanici.email,
+    eklenmeTarihi: new Date().toISOString(),
+    // Ekstra: Cinsiyet+Kategori kombinasyonu (Unisex durumu düzeltildi)
+    tamKategori: `${cinsiyet === 'erkek' ? 'Erkek' : cinsiyet === 'kadin' ? 'Kadın' : 'Unisex'} ${kategori.replace(' & Aksesuar', '')}`
+  };
+
+  // 💾 KULLANICIYA ÖZEL KAYDET
+  const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar')) || [];
+  const kullaniciIndex = kullanicilar.findIndex(k => k.email === girisYapanKullanici.email);
+  
+  if (kullaniciIndex !== -1) {
+    kullanicilar[kullaniciIndex].urunler.push(yeniUrun);
+    localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+    localStorage.setItem('girisYapanKullanici', JSON.stringify(kullanicilar[kullaniciIndex]));
+  }
+
+  // ⭐ GENEL ÜRÜNLER LİSTESİNE DE EKLE
+  let tumUrunler = JSON.parse(localStorage.getItem("tumUrunler")) || [];
+  tumUrunler.push(yeniUrun);
+  localStorage.setItem("tumUrunler", JSON.stringify(tumUrunler));
+
+  alert('Ürününüz başarıyla eklendi.');
+  document.getElementById('urunEkleForm').reset();
+  document.getElementById('urunAltKategori').innerHTML = '<option value="">Önce kategori seçin</option>';
+  kullaniciUrunleriniGoster();
+});
+ 
+
+    // 👤 KULLANICI ÜRÜNLERİNİ GÖSTER
+    function kullaniciUrunleriniGoster() {
+      const urunListesi = document.getElementById('urunListesi');
+      const kullaniciUrunleri = girisYapanKullanici.urunler || [];
+      
+      if (kullaniciUrunleri.length === 0) {
+        urunListesi.innerHTML = '<p>Henüz hiç ürün eklememişsiniz.</p>';
+        return;
+      }
+
+      urunListesi.innerHTML = '';
+      kullaniciUrunleri.forEach(urun => {
+        const urunDiv = document.createElement('div');
+        urunDiv.className = 'urun-karti';
+        urunDiv.innerHTML = `
+          <img src="${urun.resim}" alt="${urun.isim}" onerror="this.src='https://via.placeholder.com/300x300/2a7f62/ffffff?text=Resim+Yok'">
+          <h3>${urun.isim}</h3>
+          <p>${urun.aciklama}</p>
+          <p class="fiyat">${urun.fiyat}</p>
+          <small style="color:#666;">${urun.altKategori ? 'Tip: ' + urun.altKategori : ''}</small>
+          <button onclick="urunSil('${urun.isim}')" style="background: #ff6b6b; margin-top: 10px;">Sil</button>
+        `;
+        urunListesi.appendChild(urunDiv);
+      });
+    }
+
+    // 🗑️ ÜRÜN SİLME
+    function urunSil(urunIsmi) {
+      if (confirm('Bu ürünü silmek istediğinizden emin misiniz?')) {
+        const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar')) || [];
+        const kullaniciIndex = kullanicilar.findIndex(k => k.email === girisYapanKullanici.email);
+        
+        if (kullaniciIndex !== -1) {
+          kullanicilar[kullaniciIndex].urunler = kullanicilar[kullaniciIndex].urunler.filter(u => u.isim !== urunIsmi);
+          localStorage.setItem('kullanicilar', JSON.stringify(kullanicilar));
+          localStorage.setItem('girisYapanKullanici', JSON.stringify(kullanicilar[kullaniciIndex]));
+          
+          // Genel listeden de sil
+          let tumUrunler = JSON.parse(localStorage.getItem("tumUrunler")) || [];
+          tumUrunler = tumUrunler.filter(u => u.isim !== urunIsmi);
+          localStorage.setItem("tumUrunler", JSON.stringify(tumUrunler));
+          
+          alert('Ürün silindi.');
+          kullaniciUrunleriniGoster();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

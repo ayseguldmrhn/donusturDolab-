@@ -1,0 +1,171 @@
+[
+  {
+    "isim": "Pembe Triko Kazak",
+    "aciklama": "Pastel pembe, yumuşak dokulu triko kazak. S beden.",
+    "fiyat": "180 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Kazak",
+    "resim": "images/pembe-kazak.jpg"
+  },
+  {
+    "isim": "Beyaz Örgü Kazak",
+    "aciklama": "Kalın dokulu, sıcacık beyaz kazak. M beden.",
+    "fiyat": "210 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Kazak",
+    "resim": "images/beyaz-kazak.jpg"
+  },
+  {
+    "isim": "Mavi Oversize Kazak",
+    "aciklama": "Rahat kesim, açık mavi oversize kazak. L beden.",
+    "fiyat": "190 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Kazak",
+    "resim": "images/mavi-kazak.jpg"
+  },
+  {
+    "isim": "Vintage Kot Ceket",
+    "aciklama": "Az kullanılmış, retro tarzda kot ceket. M beden.",
+    "fiyat": "250 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Kot Ceket",
+    "resim": "images/kot-ceket.jpg"
+  },
+  {
+    "isim": "Desenli Yazlık Elbise",
+    "aciklama": "Renkli desenli, hafif kumaşlı yazlık elbise. M beden.",
+    "fiyat": "320 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Elbise",
+    "resim": "images/desenli-elbise.jpg"
+  },
+  {
+    "isim": "Siyah Mini Elbise",
+    "aciklama": "Şık kesim, kısa siyah elbise. S beden.",
+    "fiyat": "290 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Elbise",
+    "resim": "images/siyah-elbise.jpg"
+  },
+  {
+    "isim": "Simli Abiye Elbise",
+    "aciklama": "Özel günler için zarif, simli uzun abiye elbise. M beden.",
+    "fiyat": "450 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Elbise",
+    "resim": "images/abiye-elbise.jpg"
+  },
+  {
+    "isim": "Pudra Renkli Abiye",
+    "aciklama": "Romantik detaylı, uçuş uçuş pudra tonlarında abiye.",
+    "fiyat": "480 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Elbise",
+    "resim": "images/pudra-abiye.jpg"
+  },
+  {
+    "isim": "Siyah Dantel Abiye",
+    "aciklama": "Klasik kesim, zarif dantelli siyah abiye. S beden.",
+    "fiyat": "500 TL",
+    "kategori": "Kadın Giyim",
+    "altKategori": "Elbise",
+    "resim": "images/siyah-abiye.jpg"
+  },
+  {
+    "isim": "Beyaz Spor Ayakkabı",
+    "aciklama": "Temiz durumda, hafif tabanlı spor ayakkabı. 38 numara.",
+    "fiyat": "300 TL",
+    "kategori": "Kadın Ayakkabı",
+    "altKategori": "Spor Ayakkabı",
+    "resim": "images/spor-ayakkabi.jpg"
+  },
+  {
+    "isim": "Bej Topuklu Ayakkabı",
+    "aciklama": "Klasik model, pastel bej tonlarında topuklu ayakkabı. 37 numara.",
+    "fiyat": "280 TL",
+    "kategori": "Kadın Ayakkabı",
+    "altKategori": "Topuklu Ayakkabı",
+    "resim": "images/topuklu-ayakkabi.jpg"
+  },
+  {
+    "isim": "Kahverengi Bot",
+    "aciklama": "Hakiki deri, içi kürklü kahverengi bot. 39 numara.",
+    "fiyat": "350 TL",
+    "kategori": "Kadın Ayakkabı",
+    "altKategori": "Bot",
+    "resim": "images/bot.jpg"
+  },
+  {
+    "isim": "Bej Omuz Çantası",
+    "aciklama": "Küçük boy, zarif pastel tonlu omuz çantası.",
+    "fiyat": "220 TL",
+    "kategori": "Kadın Çanta",
+    "altKategori": "Omuz Çantası",
+    "resim": "images/omuz-cantasi.jpg"
+  },
+  {
+    "isim": "Siyah Deri Sırt Çantası",
+    "aciklama": "Kullanışlı, çok bölmeli siyah sırt çantası.",
+    "fiyat": "270 TL",
+    "kategori": "Kadın Çanta",
+    "altKategori": "Sırt Çantası",
+    "resim": "images/sirt-cantasi.jpg"
+  },
+  {
+    "isim": "Krem Renkli El Çantası",
+    "aciklama": "Zarif ve sade tasarımlı küçük el çantası.",
+    "fiyat": "190 TL",
+    "kategori": "Kadın Çanta",
+    "altKategori": "El Çantası",
+    "cinsiyet": "kadin",
+    "resim": "images/el-cantasi.jpg"
+  },
+  {
+    "isim": "Slim Fit Kot Pantolon",
+    "aciklama": "Siyah slim fit kot pantolon. 32 beden.",
+    "fiyat": "150 TL",
+    "kategori": "Erkek Giyim",
+    "altKategori": "Kot Pantolon",
+    "resim": "images/erkek-kot.jpg"
+  },
+  {
+    "isim": "Beyaz Polo Yaka T-Shirt",
+    "aciklama": "Kaliteli pamuk, beyaz polo yaka. M beden.",
+    "fiyat": "120 TL",
+    "kategori": "Erkek Giyim",
+    "altKategori": "Tişört",
+    "resim": "images/polo-tshirt.jpg"
+  },
+  {
+    "isim": "Kahverengi Deri Ceket",
+    "aciklama": "Vintage tarzı kahverengi deri ceket. L beden.",
+    "fiyat": "350 TL",
+    "kategori": "Erkek Giyim",
+    "altKategori": "Ceket",
+    "resim": "images/deri-ceket.jpg"
+  },
+  {
+    "isim": "Gri Sweatshirt",
+    "aciklama": "Rahat, oversize gri sweatshirt. XL beden.",
+    "fiyat": "180 TL",
+    "kategori": "Erkek Giyim",
+    "altKategori": "Sweatshirt",
+    "resim": "images/gri-sweatshirt.jpg"
+  },
+  {
+    "isim": "Vintage Gömlek",
+    "aciklama": "Desenli vintage tarzı gömlek. M beden.",
+    "fiyat": "130 TL",
+    "kategori": "Erkek Giyim",
+    "altKategori": "Gömlek",
+    "resim": "images/vintage-gomlek.jpg"
+  },
+  {
+    "isim": "Spor Ayakkabı",
+    "aciklama": "Siyah-beyaz spor ayakkabı. 42 numara.",
+    "fiyat": "280 TL",
+    "kategori": "Erkek Ayakkabı",
+    "altKategori": "Spor Ayakkabı",
+    "resim": "images/erkek-spor-ayakkabi.jpg"
+  }
+]

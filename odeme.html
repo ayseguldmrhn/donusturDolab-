@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ödeme Yap | Dönüştür Dolabı</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .odeme-container { max-width: 1000px; margin: 40px auto; display: flex; gap: 30px; padding: 20px; }
+    .form-bolumu { flex: 2; }
+    .ozet-bolumu { flex: 1; background: #f9f9f9; padding: 20px; border-radius: 10px; height: fit-content; }
+    .form-grup { margin-bottom: 15px; }
+    .form-grup label { display: block; margin-bottom: 5px; font-weight: 500; }
+    .form-grup input, .form-grup textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    .btn-satin-al { width: 100%; padding: 12px; background: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1rem; margin-top: 10px; }
+    .btn-satin-al:hover { background: #27ae60; }
+    .secenekler { display: flex; gap: 15px; margin-bottom: 20px; }
+    .secenek-btn { flex: 1; padding: 10px; border: 1px solid #ddd; background: white; cursor: pointer; text-align: center; border-radius: 5px; }
+    .secenek-btn.aktif { background: #333; color: white; border-color: #333; }
+    .urun-ozet { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .toplam-fiyat { font-size: 1.2rem; font-weight: bold; text-align: right; margin-top: 20px; }
+    
+    @media (max-width: 768px) { .odeme-container { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<header class="ust-menu">
+  <div class="logo">Dönüştür Dolabı</div>
+  <nav>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="urunler.html">Ürünler</a>
+  </nav>
+</header>
+
+<div class="odeme-container">
+  <!-- Sol Taraf: Formlar -->
+  <div class="form-bolumu">
+    <h2>Ödeme Bilgileri</h2>
+    
+    <div class="secenekler">
+      <div class="secenek-btn aktif" onclick="modDegistir('misafir')">Misafir Olarak Devam Et</div>
+      <div class="secenek-btn" onclick="modDegistir('uye')">Üye Girişi Yap</div>
+    </div>
+
+    <form id="odemeFormu">
+      <h3>1. Kişisel Bilgiler</h3>
+      <div class="form-grup">
+        <label>Ad Soyad</label>
+        <input type="text" id="adSoyad" required placeholder="Örn: Ayşegül Demirhan">
+      </div>
+      <div class="form-grup">
+        <label>E-posta</label>
+        <input type="email" id="email" required placeholder="ornek@email.com">
+      </div>
+
+      <h3>2. Teslimat Adresi</h3>
+      <div class="form-grup">
+        <label>Adres</label>
+        <textarea id="adres" rows="3" required placeholder="Mahalle, Sokak, No..."></textarea>
+      </div>
+      <div class="form-grup">
+        <label>Şehir</label>
+        <select id="sehir" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background: white;">
+          <option value="">Şehir Seçiniz...</option>
+          <option value="Adana">Adana</option>
+          <option value="Adıyaman">Adıyaman</option>
+          <option value="Afyonkarahisar">Afyonkarahisar</option>
+          <option value="Ağrı">Ağrı</option>
+          <option value="Aksaray">Aksaray</option>
+          <option value="Amasya">Amasya</option>
+          <option value="Ankara">Ankara</option>
+          <option value="Antalya">Antalya</option>
+          <option value="Ardahan">Ardahan</option>
+          <option value="Artvin">Artvin</option>
+          <option value="Aydın">Aydın</option>
+          <option value="Balıkesir">Balıkesir</option>
+          <option value="Bartın">Bartın</option>
+          <option value="Batman">Batman</option>
+          <option value="Bayburt">Bayburt</option>
+          <option value="Bilecik">Bilecik</option>
+          <option value="Bingöl">Bingöl</option>
+          <option value="Bitlis">Bitlis</option>
+          <option value="Bolu">Bolu</option>
+          <option value="Burdur">Burdur</option>
+          <option value="Bursa">Bursa</option>
+          <option value="Çanakkale">Çanakkale</option>
+          <option value="Çankırı">Çankırı</option>
+          <option value="Çorum">Çorum</option>
+          <option value="Denizli">Denizli</option>
+          <option value="Diyarbakır">Diyarbakır</option>
+          <option value="Düzce">Düzce</option>
+          <option value="Edirne">Edirne</option>
+          <option value="Elazığ">Elazığ</option>
+          <option value="Erzincan">Erzincan</option>
+          <option value="Erzurum">Erzurum</option>
+          <option value="Eskişehir">Eskişehir</option>
+          <option value="Gaziantep">Gaziantep</option>
+          <option value="Giresun">Giresun</option>
+          <option value="Gümüşhane">Gümüşhane</option>
+          <option value="Hakkari">Hakkari</option>
+          <option value="Hatay">Hatay</option>
+          <option value="Iğdır">Iğdır</option>
+          <option value="Isparta">Isparta</option>
+          <option value="İstanbul">İstanbul</option>
+          <option value="İzmir">İzmir</option>
+          <option value="Kahramanmaraş">Kahramanmaraş</option>
+          <option value="Karabük">Karabük</option>
+          <option value="Karaman">Karaman</option>
+          <option value="Kars">Kars</option>
+          <option value="Kastamonu">Kastamonu</option>
+          <option value="Kayseri">Kayseri</option>
+          <option value="Kırıkkale">Kırıkkale</option>
+          <option value="Kırklareli">Kırklareli</option>
+          <option value="Kırşehir">Kırşehir</option>
+          <option value="Kilis">Kilis</option>
+          <option value="Kocaeli">Kocaeli</option>
+          <option value="Konya">Konya</option>
+          <option value="Kütahya">Kütahya</option>
+          <option value="Malatya">Malatya</option>
+          <option value="Manisa">Manisa</option>
+          <option value="Mardin">Mardin</option>
+          <option value="Mersin">Mersin</option>
+          <option value="Muğla">Muğla</option>
+          <option value="Muş">Muş</option>
+          <option value="Nevşehir">Nevşehir</option>
+          <option value="Niğde">Niğde</option>
+          <option value="Ordu">Ordu</option>
+          <option value="Osmaniye">Osmaniye</option>
+          <option value="Rize">Rize</option>
+          <option value="Sakarya">Sakarya</option>
+          <option value="Samsun">Samsun</option>
+          <option value="Siirt">Siirt</option>
+          <option value="Sinop">Sinop</option>
+          <option value="Sivas">Sivas</option>
+          <option value="Şanlıurfa">Şanlıurfa</option>
+          <option value="Şırnak">Şırnak</option>
+          <option value="Tekirdağ">Tekirdağ</option>
+          <option value="Tokat">Tokat</option>
+          <option value="Trabzon">Trabzon</option>
+          <option value="Tunceli">Tunceli</option>
+          <option value="Uşak">Uşak</option>
+          <option value="Van">Van</option>
+          <option value="Yalova">Yalova</option>
+          <option value="Yozgat">Yozgat</option>
+          <option value="Zonguldak">Zonguldak</option>
+        </select>
+      </div>
+
+      <h3>3. Kart Bilgileri (Simülasyon)</h3>
+      <div class="form-grup">
+        <label>Kart Numarası</label>
+        <input type="text" placeholder="**** **** **** ****" maxlength="19">
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <div class="form-grup" style="flex:1">
+          <label>SKT</label>
+          <input type="text" placeholder="AA/YY">
+        </div>
+        <div class="form-grup" style="flex:1">
+          <label>CVC</label>
+          <input type="text" placeholder="123" maxlength="3">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-satin-al">Siparişi Tamamla</button>
+    </form>
+  </div>
+
+  <!-- Sağ Taraf: Sepet Özeti -->
+  <div class="ozet-bolumu">
+    <h3>Sipariş Özeti</h3>
+    <div id="sepetListesi">
+      <!-- Ürünler buraya gelecek -->
+    </div>
+    <div class="toplam-fiyat" id="toplamTutar">Toplam: 0 TL</div>
+  </div>
+</div>
+
+<script>
+  // Sepeti Yükle
+  const aktifKullanici = JSON.parse(localStorage.getItem("girisYapanKullanici"));
+  let sepet = [];
+  if (aktifKullanici && aktifKullanici.sepet) {
+      sepet = aktifKullanici.sepet;
+  } else {
+      sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+  }
+  const sepetListesi = document.getElementById("sepetListesi");
+  let toplam = 0;
+
+  if (sepet.length === 0) {
+    sepetListesi.innerHTML = "<p>Sepetiniz boş.</p>";
+    document.querySelector(".btn-satin-al").disabled = true;
+    document.querySelector(".btn-satin-al").style.background = "#ccc";
+  } else {
+    sepet.forEach(urun => {
+      // Fiyatı sayıya çevir (Örn: "180 TL" -> 180)
+      let fiyatSayi = parseInt(urun.fiyat.replace(/\D/g, ''));
+      toplam += fiyatSayi;
+
+      const div = document.createElement("div");
+      div.className = "urun-ozet";
+      div.innerHTML = `
+        <span>${urun.isim}</span>
+        <span>${urun.fiyat}</span>
+      `;
+      sepetListesi.appendChild(div);
+    });
+    document.getElementById("toplamTutar").innerText = `Toplam: ${toplam} TL`;
+  }
+
+  // Mod Değiştirme (Görsel)
+  function modDegistir(mod) {
+    document.querySelectorAll('.secenek-btn').forEach(btn => btn.classList.remove('aktif'));
+    if(mod === 'misafir') {
+      document.querySelectorAll('.secenek-btn')[0].classList.add('aktif');
+      alert("Misafir modu seçildi. Lütfen bilgilerinizi girin.");
+    } else {
+      document.querySelectorAll('.secenek-btn')[1].classList.add('aktif');
+      alert("Üye girişi seçildi. Lütfen bilgilerinizi giriniz.");
+    }
+  }
+
+  // Siparişi Tamamla
+  document.getElementById("odemeFormu").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (sepet.length === 0) return;
+
+    const btn = document.querySelector(".btn-satin-al");
+    btn.innerText = "Sipariş Oluşturuluyor...";
+    btn.disabled = true;
+
+    setTimeout(() => {
+    const siparis = {
+      id: Date.now(), // Benzersiz sipariş ID'si
+      tarih: new Date().toLocaleString(),
+      durum: "Hazırlanıyor", // 📦 Varsayılan sipariş durumu
+      musteri: {
+        ad: document.getElementById("adSoyad").value,
+        email: document.getElementById("email").value,
+        adres: document.getElementById("adres").value,
+        sehir: document.getElementById("sehir").value
+      },
+      urunler: sepet,
+      toplamTutar: toplam + " TL"
+    };
+
+    // Siparişi Admin Paneli için kaydet
+    let tumSiparisler = JSON.parse(localStorage.getItem("siparisler")) || [];
+    tumSiparisler.push(siparis);
+    localStorage.setItem("siparisler", JSON.stringify(tumSiparisler));
+
+    // Sepeti Temizle
+    if (aktifKullanici) {
+        aktifKullanici.sepet = [];
+        localStorage.setItem("girisYapanKullanici", JSON.stringify(aktifKullanici));
+        
+        const kullanicilar = JSON.parse(localStorage.getItem("kullanicilar")) || [];
+        const idx = kullanicilar.findIndex(k => k.email === aktifKullanici.email);
+        if (idx !== -1) {
+            kullanicilar[idx].sepet = [];
+            localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+        }
+    } else {
+        localStorage.removeItem("sepet");
+    }
+
+    // Başarı sayfasına yönlendir
+    window.location.href = "siparis-basarili.html?id=" + siparis.id;
+    }, 1500); // 1.5 saniye bekleme efekti (gerçekçilik için)
+  });
+</script>
+
+</body>
+</html>

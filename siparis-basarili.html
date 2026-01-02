@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sipariş Başarılı! | Dönüştür Dolabı</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .basari-container {
+      max-width: 600px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 40px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: slideUp 0.5s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .icon-daire {
+      width: 100px;
+      height: 100px;
+      background: #e8f5e9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .icon-basari {
+      font-size: 3rem;
+      color: #2ecc71;
+    }
+    h1 { color: #2a7f62; margin-bottom: 10px; }
+    p { color: #666; margin-bottom: 20px; }
+    .siparis-bilgi {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 30px;
+      border: 1px dashed #ccc;
+    }
+    .siparis-no { font-family: monospace; font-size: 1.2rem; font-weight: bold; color: #333; }
+    .btn-ana {
+      display: inline-block;
+      background: #2a7f62;
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn-ana:hover { background: #21614b; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<header class="ust-menu">
+  <div class="logo">Dönüştür Dolabı</div>
+  <nav>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="urunler.html">Ürünler</a>
+  </nav>
+</header>
+
+<div class="basari-container">
+  <div class="icon-daire">
+    <div class="icon-basari">✔</div>
+  </div>
+  <h1>Siparişiniz Alındı!</h1>
+  <p>Teşekkür ederiz. Siparişiniz başarıyla oluşturuldu ve hazırlanmaya başlandı.</p>
+  
+  <div class="siparis-bilgi">
+    <span>Sipariş Numaranız:</span><br>
+    <span class="siparis-no" id="siparisNo">#...</span>
+  </div>
+  
+  <div>
+    <a href="index.html" class="btn-ana">Alışverişe Devam Et</a>
+  </div>
+</div>
+
+<script>
+  // URL'den sipariş numarasını al
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if(id) {
+    document.getElementById('siparisNo').innerText = '#' + id;
+  }
+</script>
+
+</body>
+</html>

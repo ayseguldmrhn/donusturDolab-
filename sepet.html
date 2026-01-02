@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim - Dönüştür Dolabı</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- P5.js'i (veya başka bir kütüphaneyi) kullanıyorsanız, buraya ekleyin -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script> -->
+    <style>
+        /* Sepet Sayfası Özel Düzeni */
+        #sepet-container {
+            display: flex !important;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .sepet-urun {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            gap: 20px;
+        }
+        .sepet-resim img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .sepet-bilgi {
+            flex: 1;
+            min-width: 200px;
+        }
+        .sepet-kontrol {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            min-width: 140px;
+        }
+        .miktar-grup {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 5px;
+            border: 1px solid #eee;
+        }
+        .miktar-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: #2a7f62;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .miktar-sayi {
+            margin: 0 15px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            .sepet-urun { flex-direction: column; text-align: center; }
+            .sepet-kontrol { align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Dönüştür Dolabı</h1>
+        <nav>
+            <a href="index.html">Anasayfa</a>
+            <a href="urunler.html">Ürünler</a>
+            <a href="sepet.html">Sepetim</a>
+            <a href="urun-ekle.html">Ürün Ekle</a>
+            <!-- Diğer sayfalarınız -->
+            <a href="hakkinda.html">Hakkında</a>
+            <a href="iletisim.html">İletişim</a>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+    <!-- 🌸 YAN KATEGORİ MENÜSÜ -->
+    <aside class="yan-menu">
+      <div class="yan-menu-baslik">
+        <h3>Tüm Kategoriler</h3>
+      </div>
+      
+      <div class="kategori-gruplari">
+        <!-- KADIN KATEGORİSİ -->
+        <div class="kategori-grup">
+          <div class="kategori-ana-baslik">
+            <span>Kadın</span>
+            <span class="ac-kapa">▶</span>
+          </div>
+          <div class="alt-kategoriler">
+            <div class="alt-kategori-baslik">Giyim</div>
+            <div class="alt-kategori-listesi">
+              <a href="urunler.html?kategori=Elbise">Elbise</a>
+              <a href="urunler.html?kategori=Tişört">Tişört</a>
+              <a href="urunler.html?kategori=Gömlek">Gömlek</a>
+              <a href="urunler.html?kategori=Kot Pantolon">Kot Pantolon</a>
+              <a href="urunler.html?kategori=Kot Ceket">Kot Ceket</a>
+              <a href="urunler.html?kategori=Pantolon">Pantolon</a>
+              <a href="urunler.html?kategori=Mont">Mont</a>
+              <a href="urunler.html?kategori=Bluz">Bluz</a>
+              <a href="urunler.html?kategori=Ceket">Ceket</a>
+              <a href="urunler.html?kategori=Etek">Etek</a>
+              <a href="urunler.html?kategori=Kazak">Kazak</a>
+              <a href="urunler.html?kategori=Tesettür">Tesettür</a>
+              <a href="urunler.html?kategori=Büyük Beden">Büyük Beden</a>
+              <a href="urunler.html?kategori=Trençkot">Trençkot</a>
+              <a href="urunler.html?kategori=Yağmurluk">Yağmurluk & Rüzgarlık</a>
+              <a href="urunler.html?kategori=Sweatshirt">Sweatshirt</a>
+              <a href="urunler.html?kategori=Kaban">Kaban</a>
+              <a href="urunler.html?kategori=Hırka">Hırka</a>
+            </div>
+            
+            <div class="alt-kategori-baslik">Ayakkabı</div>
+            <div class="alt-kategori-listesi">
+              <a href="urunler.html?kategori=Topuklu Ayakkabı">Topuklu Ayakkabı</a>
+              <a href="urunler.html?kategori=Sneaker">Sneaker</a>
+              <a href="urunler.html?kategori=Günlük Ayakkabı">Günlük Ayakkabı</a>
+              <a href="urunler.html?kategori=Babet">Babet</a>
+              <a href="urunler.html?kategori=Sandalet">Sandalet</a>
+              <a href="urunler.html?kategori=Bot">Bot</a>
+              <a href="urunler.html?kategori=Çizme">Çizme</a>
+              <a href="urunler.html?kategori=Loafer">Loafer</a>
+            </div>
+            
+            <div class="alt-kategori-baslik">Aksesuar & Çanta</div>
+            <div class="alt-kategori-listesi">
+              <a href="urunler.html?kategori=Çanta">Çanta</a>
+              <a href="urunler.html?kategori=Saat">Saat</a>
+              <a href="urunler.html?kategori=Takı">Takı</a>
+              <a href="urunler.html?kategori=Cüzdan">Cüzdan</a>
+              <a href="urunler.html?kategori=Atkı">Atkı</a>
+              <a href="urunler.html?kategori=Bere">Bere</a>
+              <a href="urunler.html?kategori=Eldiven">Eldiven</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- ERKEK KATEGORİSİ -->
+        <div class="kategori-grup">
+          <div class="kategori-ana-baslik">
+            <span>Erkek</span>
+            <span class="ac-kapa">▶</span>
+          </div>
+          <div class="alt-kategoriler">
+            <div class="alt-kategori-baslik">Giyim</div>
+            <div class="alt-kategori-listesi">
+              <a href="urunler.html?kategori=Tişört&ana=Erkek Giyim">Tişört</a>
+              <a href="urunler.html?kategori=Gömlek&ana=Erkek Giyim">Gömlek</a>
+              <a href="urunler.html?kategori=Kot Pantolon&ana=Erkek Giyim">Kot Pantolon</a>
+              <a href="urunler.html?kategori=Pantolon&ana=Erkek Giyim">Pantolon</a>
+              <a href="urunler.html?kategori=Şort&ana=Erkek Giyim">Şort</a>
+              <a href="urunler.html?kategori=Ceket&ana=Erkek Giyim">Ceket</a>
+              <a href="urunler.html?kategori=Kazak&ana=Erkek Giyim">Kazak</a>
+              <a href="urunler.html?kategori=Sweatshirt&ana=Erkek Giyim">Sweatshirt</a>
+              <a href="urunler.html?kategori=Mont&ana=Erkek Giyim">Mont</a>
+              <a href="urunler.html?kategori=Eşofman&ana=Erkek Giyim">Eşofman</a>
+            </div>
+  
+            <div class="alt-kategori-baslik">Ayakkabı</div>
+            <div class="alt-kategori-listesi">
+              <a href="urunler.html?kategori=Sneaker">Sneaker</a>
+              <a href="urunler.html?kategori=Günlük Ayakkabı">Günlük Ayakkabı</a>
+              <a href="urunler.html?kategori=Klasik Ayakkabı">Klasik Ayakkabı</a>
+              <a href="urunler.html?kategori=Bot">Bot</a>
+              <a href="urunler.html?kategori=Sandalet">Sandalet</a>
+              <a href="urunler.html?kategori=Spor Ayakkabı">Spor Ayakkabı</a>
+            </div>
+  
+            <div class="alt-kategori-baslik">Aksesuar & Çanta</div>
+            <div class="alt-kategori-listesi">
+              <a href="urunler.html?kategori=Sırt Çantası">Sırt Çantası</a>
+              <a href="urunler.html?kategori=Bel Çantası">Bel Çantası</a>
+              <a href="urunler.html?kategori=Evrak Çantası">Evrak Çantası</a>
+              <a href="urunler.html?kategori=Laptop Çantası">Laptop Çantası</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-area">
+    <main>
+        <h2>Sepetiniz</h2>
+
+        <!-- Sepet içeriği buraya JS ile yüklenecek -->
+        <div id="sepet-container">
+            <!-- Ürün kartları buraya gelecek -->
+        </div>
+
+        <div id="sepet-alt">
+            <div id="toplam-fiyat">
+                <!-- Toplam fiyat buraya gelecek -->
+            </div>
+            
+            <button id="bosalt-btn" class="bosalt-btn">Sepeti Boşalt</button>
+            <button id="odeme-btn" class="sepet-btn" style="margin-left: 10px;">Ödemeye Geç</button>
+        </div>
+
+    </main>
+    </div> <!-- /content-area -->
+    </div> <!-- /main-layout -->
+
+    <footer>
+        <p>&copy; 2025 Dönüştür Dolabı. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+    // 🌸 YAN MENÜ AÇ/KAPA
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.kategori-ana-baslik').forEach(baslik => {
+        baslik.addEventListener('click', function() {
+          const kategoriGrup = this.parentElement;
+          kategoriGrup.classList.toggle('aktif');
+        });
+      });
+      
+      // 🛒 SEPET İŞLEMLERİ BAŞLATIYORUZ
+      sepetiGoster();
+    });
+
+    // Sepeti localStorage'dan çekip ekrana basan fonksiyon
+    function sepetiGoster() {
+        // 🟢 GİRİŞ YAPAN KULLANICI KONTROLÜ
+        const aktifKullanici = JSON.parse(localStorage.getItem("girisYapanKullanici"));
+        let sepet = [];
+        if (aktifKullanici && aktifKullanici.sepet) {
+            sepet = aktifKullanici.sepet;
+        } else {
+            sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+        }
+
+        const container = document.getElementById("sepet-container");
+        const toplamFiyatDiv = document.getElementById("toplam-fiyat");
+        
+        container.innerHTML = "";
+        let toplam = 0;
+
+        if (sepet.length === 0) {
+            container.innerHTML = "<p style='text-align:center; width:100%; padding: 20px; font-size: 1.1rem;'>Sepetiniz şu an boş. 🛍️</p>";
+            toplamFiyatDiv.innerText = "Toplam: 0 TL";
+            return;
+        }
+
+        sepet.forEach((urun, index) => {
+            // Fiyatı sayıya çevir (Örn: "150 TL" -> 150)
+            let fiyat = parseInt(urun.fiyat.replace(/\D/g, ''));
+            let adet = urun.adet || 1;
+            toplam += fiyat * adet;
+
+            const div = document.createElement("div");
+            div.className = "sepet-urun";
+            div.innerHTML = `
+                <div class="sepet-resim">
+                    <img src="${urun.resim}" alt="${urun.isim}" onerror="this.src='https://via.placeholder.com/150'">
+                </div>
+                <div class="sepet-bilgi">
+                    <h3>${urun.isim}</h3>
+                    <p>${urun.aciklama}</p>
+                    <p class="fiyat" style="font-size: 0.9rem; color: #666;">Birim: ${urun.fiyat}</p>
+                </div>
+                <div class="sepet-kontrol">
+                    <div class="miktar-grup">
+                        <button class="miktar-btn" onclick="miktarDegistir(${index}, -1)">-</button>
+                        <span class="miktar-sayi">${adet}</span>
+                        <button class="miktar-btn" onclick="miktarDegistir(${index}, 1)">+</button>
+                    </div>
+                    <p style="font-weight: bold; color: #2a7f62; font-size: 1.1rem;">${fiyat * adet} TL</p>
+                    <button class="sil-btn" onclick="urunuSil(${index})">Sil</button>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+
+        toplamFiyatDiv.innerText = `Toplam: ${toplam} TL`;
+    }
+
+    // Miktar Değiştirme Fonksiyonu
+    function miktarDegistir(index, degisim) {
+        const aktifKullanici = JSON.parse(localStorage.getItem("girisYapanKullanici"));
+        let sepet = [];
+        if (aktifKullanici && aktifKullanici.sepet) {
+            sepet = aktifKullanici.sepet;
+        } else {
+            sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+        }
+
+        if (sepet[index]) {
+            sepet[index].adet = (sepet[index].adet || 1) + degisim;
+            // Adet 1'den az olamaz (silme işlemi ayrı butonla veya onaylı)
+            if (sepet[index].adet < 1) {
+                if(confirm("Ürünü sepetten silmek istiyor musunuz?")) {
+                    sepet.splice(index, 1);
+                } else {
+                    sepet[index].adet = 1;
+                }
+            }
+        }
+
+        if (aktifKullanici) {
+            aktifKullanici.sepet = sepet;
+            localStorage.setItem("girisYapanKullanici", JSON.stringify(aktifKullanici));
+            
+            const kullanicilar = JSON.parse(localStorage.getItem("kullanicilar")) || [];
+            const idx = kullanicilar.findIndex(k => k.email === aktifKullanici.email);
+            if (idx !== -1) {
+                kullanicilar[idx].sepet = sepet;
+                localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+            }
+        } else {
+            localStorage.setItem("sepet", JSON.stringify(sepet));
+        }
+        sepetiGoster();
+    }
+
+    // Ürün Silme Fonksiyonu
+    function urunuSil(index) {
+        const aktifKullanici = JSON.parse(localStorage.getItem("girisYapanKullanici"));
+        let sepet = [];
+        if (aktifKullanici && aktifKullanici.sepet) {
+            sepet = aktifKullanici.sepet;
+        } else {
+            sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+        }
+
+        sepet.splice(index, 1);
+        
+        if (aktifKullanici) {
+            aktifKullanici.sepet = sepet;
+            localStorage.setItem("girisYapanKullanici", JSON.stringify(aktifKullanici));
+            
+            // Ana kullanıcı listesini de güncelle
+            const kullanicilar = JSON.parse(localStorage.getItem("kullanicilar")) || [];
+            const idx = kullanicilar.findIndex(k => k.email === aktifKullanici.email);
+            if (idx !== -1) {
+                kullanicilar[idx].sepet = sepet;
+                localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+            }
+        } else {
+            localStorage.setItem("sepet", JSON.stringify(sepet));
+        }
+        sepetiGoster();
+    }
+
+    // Sepeti Boşalt Butonu
+    document.getElementById("bosalt-btn").addEventListener("click", () => {
+        if(confirm("Sepeti tamamen boşaltmak istiyor musun?")) {
+            const aktifKullanici = JSON.parse(localStorage.getItem("girisYapanKullanici"));
+            if (aktifKullanici) {
+                aktifKullanici.sepet = [];
+                localStorage.setItem("girisYapanKullanici", JSON.stringify(aktifKullanici));
+                
+                const kullanicilar = JSON.parse(localStorage.getItem("kullanicilar")) || [];
+                const idx = kullanicilar.findIndex(k => k.email === aktifKullanici.email);
+                if (idx !== -1) {
+                    kullanicilar[idx].sepet = [];
+                    localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+                }
+            } else {
+                localStorage.removeItem("sepet");
+            }
+            sepetiGoster();
+        }
+    });
+
+    // 🚀 ÖDEME SAYFASINA YÖNLENDİRME (Sorunun Çözümü)
+    document.getElementById("odeme-btn").addEventListener("click", () => {
+        const aktifKullanici = JSON.parse(localStorage.getItem("girisYapanKullanici"));
+        let sepet = [];
+        if (aktifKullanici && aktifKullanici.sepet) {
+            sepet = aktifKullanici.sepet;
+        } else {
+            sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+        }
+
+        if (sepet.length === 0) {
+            alert("Sepetiniz boş, önce ürün eklemelisiniz!");
+        } else {
+            // Doğrudan ödeme sayfasına yönlendir
+            window.location.href = "odeme.html";
+        }
+    });
+    </script>
+</body>
+</html>

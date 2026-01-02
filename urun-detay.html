@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürün Detayı | Dönüştür Dolabı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Dönüştür Dolabı</h1>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="urun-ekle.html">Ürün Ekle</a>
+      <a href="sepet.html">Sepetim</a>
+    </nav>
+  </header>
+
+  <main class="urun-detay-container">
+    <div id="urun-detay"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Dönüştür Dolabı | Ayşegül Demirhan Kaygın</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const urunIsmi = params.get("isim");
+
+      if (!urunIsmi) {
+        document.getElementById("urun-detay").innerHTML = "<p>Ürün bulunamadı.</p>";
+        return;
+      }
+
+      const tumUrunler = JSON.parse(localStorage.getItem("urunler")) || [];
+      const urun = tumUrunler.find(u => 
+        u.isim.toLowerCase().trim() === urunIsmi.toLowerCase().trim()
+      );
+
+      if (!urun) {
+        document.getElementById("urun-detay").innerHTML = "<p>Ürün bulunamadı.</p>";
+        return;
+      }
+
+     // ... (Önceki kodlar, urun objesini bulduğunuz yere kadar aynı kalacak)
+
+if (!urun) {
+    document.getElementById("urun-detay").innerHTML = "<p>Ürün bulunamadı.</p>";
+    return;
+}
+
+// Varsayım: urun objenizde tüm resimler bir dizi (array) içinde (örneğin urun.tumResimler) saklanıyor.
+// Eğer sadece tek bir resim URL'si (urun.resim) varsa, bu özelliği kullanabilmek için 
+// tüm resim URL'lerini içeren bir dizi oluşturmanız gerekecektir.
+const resimler = urun.tumResimler || [urun.resim]; // Eğer tumResimler yoksa, sadece ana resmi kullan.
+
+// Küçük resimlerin HTML kodunu hazırlıyoruz
+const kucukResimlerHTML = resimler.map((r, index) => `
+    <img 
+        src="${r}" 
+        alt="${urun.isim} - Resim ${index + 1}" 
+        class="kucuk-resim" 
+        data-src="${r}" 
+    >
+`).join(''); // Tüm küçük resim HTML'lerini birleştiriyoruz
+
+document.getElementById("urun-detay").innerHTML = `
+    <div class="urun-detay-grid">
+        <div class="resim-galerisi">
+            <img id="ana-resim" src="${resimler[0]}" alt="${urun.isim} Ana Görünüm">
+            
+            <div class="kucuk-resimler-kutusu">
+                ${kucukResimlerHTML}
+            </div>
+        </div>
+
+        <div class="urun-bilgi">
+            <h2>${urun.isim}</h2>
+            <p>${urun.aciklama}</p>
+            <h3>${urun.fiyat}</h3>
+            <button class="sepet-btn" id="sepeteEkleBtn">Sepete Ekle</button>
+        </div>
+    </div>
+`;
+// ... (Geri kalan kodlar aynı kalacak) 
+
+      document.getElementById("sepeteEkleBtn").addEventListener("click", () => {
+        // 🟢 DEĞİŞİKLİK: Kullanıcıya özel sepet
+        const aktifKullanici = JSON.parse(localStorage.getItem("girisYapanKullanici"));
+        let sepet = aktifKullanici ? (aktifKullanici.sepet || []) : (JSON.parse(localStorage.getItem("sepet")) || []);
+        
+        // Adet kontrolü
+        const varMi = sepet.find(u => u.isim === urun.isim);
+        if (varMi) {
+            varMi.adet = (varMi.adet || 1) + 1;
+        } else {
+            sepet.push({ ...urun, adet: 1 });
+        }
+        
+        if (aktifKullanici) {
+            aktifKullanici.sepet = sepet;
+            localStorage.setItem("girisYapanKullanici", JSON.stringify(aktifKullanici));
+            
+            const kullanicilar = JSON.parse(localStorage.getItem("kullanicilar")) || [];
+            const idx = kullanicilar.findIndex(k => k.email === aktifKullanici.email);
+            if (idx !== -1) {
+                kullanicilar[idx].sepet = sepet;
+                localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+            }
+        } else {
+            localStorage.setItem("sepet", JSON.stringify(sepet));
+        }
+        alert(`${urun.isim} sepete eklendi!`);
+      });
+    });
+    // Adım 2 Kodu: Küçük resimlere tıklandığında ana resmi değiştirecek kod
+const kucukResimler = document.querySelectorAll('.kucuk-resim');
+const anaResim = document.getElementById('ana-resim');
+
+// 1. **kucukResimler** (Tüm küçük resimleri bulur): 
+//    HTML'deki tüm <img class="kucuk-resim"> etiketlerini bulur ve bir liste yapar.
+
+// 2. **anaResim** (Ana resmi bulur):
+//    Ana resim için kullandığınız <img id="ana-resim"> etiketini bulur.
+
+kucukResimler.forEach(kucukResim => {
+    // 3. **forEach** (Her bir küçük resim için):
+    //    Listenin içindeki HER bir küçük resim için aşağıdaki işlemi yap demektir.
+    
+    kucukResim.addEventListener('click', (event) => {
+        // 4. **addEventListener('click')**:
+        //    "Bu küçük resme BİRİ TIKLARSA" demektir.
+        
+        const yeniResimSrc = event.target.getAttribute('data-src');
+        // 5. **yeniResimSrc**:
+        //    Tıklanan küçük resmin "data-src" etiketindeki resim adresini (URL'yi) alır. (Bu Adım 1'de eklediğimiz özel etiketti.)
+        
+        anaResim.src = yeniResimSrc;
+        // 6. **anaResim.src = ...**:
+        //    Ana resmin gösterdiği kaynağı (src) yeni resmin adresiyle DEĞİŞTİRİR. 
+        //    Böylece ekranda büyük resim değişmiş olur!
+    });
+});
+  </script>
+</body>
+</html>

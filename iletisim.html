@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dönüştür Dolabı | İletişim</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="sketch.js" defer></script>
+</head>
+<body>
+  <header class="ust-menu">
+    <div class="logo">Dönüştür Dolabı</div>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="urunler.html">Ürünler</a>
+       <a href="kayit.html">Kayıt Ol</a>
+    <a href="giris.html">Giriş Yap</a>
+      <a href="hakkinda.html">Hakkında</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="header-icons">
+    <a href="sepet.html">🛒</a>
+  </div>
+  </header>
+
+  <main>
+    <h2>Bizimle İletişime Geç</h2>
+    <p>Bize mesaj gönderebilir veya sosyal medya üzerinden ulaşabilirsin.</p>
+    <form class="iletisim-formu" onsubmit="gonder(event)">
+      <label>Ad Soyad</label>
+      <input type="text" id="ad" placeholder="Adınızı girin" required>
+
+      <label>E-posta</label>
+      <input type="email" id="email" placeholder="E-posta adresinizi girin" required>
+
+      <label>Mesaj</label>
+      <textarea id="mesaj" rows="4" placeholder="Mesajınızı yazın..." required></textarea>
+
+      <button type="submit" class="btn">Gönder</button>
+    </form>
+
+    <div class="sosyal">
+      <p>Instagram: <a href="#">@donusturdolabi</a></p>
+      <p>E-posta: info@donusturdolabi.com</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Dönüştür Dolabı | Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script>
+    function gonder(e) {
+      e.preventDefault();
+      alert("Mesajınız gönderildi.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

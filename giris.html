@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap | Dönüştür Dolabı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust-menu">
+    <div class="logo">Dönüştür Dolabı</div>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="kayit.html">Kayıt Ol</a>
+      <a href="giris.html" class="aktif">Giriş Yap</a>
+    </nav>
+  </header>
+
+  <main class="featured">
+    <div class="giris-formu" style="max-width: 400px; margin: 0 auto; padding: 40px 20px;">
+      <h2>Giriş Yap</h2>
+      
+      <form id="girisFormu">
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600;">E-posta</label>
+          <input type="email" id="email" required 
+                 style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600;">Şifre</label>
+          <input type="password" id="sifre" required 
+                 style="width: 100%; padding: 12px; border: 2px solid #b5d3c3; border-radius: 10px; font-size: 16px;">
+        </div>
+
+        <button type="submit" 
+                style="width: 100%; padding: 15px; background: #2a7f62; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;">
+          Giriş Yap
+        </button>
+      </form>
+
+      <p style="text-align: center; margin-top: 20px;">
+        Hesabınız yok mu? <a href="kayit.html" style="color: #2a7f62; font-weight: 600;">Hesap oluşturun</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('girisFormu').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const sifre = document.getElementById('sifre').value;
+
+      // 🔐 KULLANICI KONTROLÜ
+      const kullanicilar = JSON.parse(localStorage.getItem('kullanicilar')) || [];
+      const kullanici = kullanicilar.find(k => k.email === email && k.sifre === sifre);
+
+      if (kullanici) {
+        alert('Giriş başarılı! Hoş geldiniz, ' + kullanici.adSoyad + '!');
+        localStorage.setItem('girisYapanKullanici', JSON.stringify(kullanici));
+        window.location.href = 'index.html';
+      } else {
+        alert('E-posta veya şifre hatalı.');
+      }
+    });
+  </script>
+</body>
+</html>
